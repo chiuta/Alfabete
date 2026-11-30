@@ -1,5 +1,9 @@
 # Jurnal de modificări — Alfabete
 
+## 2.4.4 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## 2.4.3 — 2026-11-19
 
 - Fereastra de confirmare nu mai are la încărcare un `aria-labelledby` către un titlu inexistent; atributul se pune doar când fereastra primește conținut (constatat de bateria adversarială din 19 noiembrie 2026)

@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "alfabete",
   "name": "Alfabete",
-  "version": "2.4.3",
-  "updated": "2026-11-22",
+  "version": "2.4.4",
+  "updated": "2026-11-30",
   "description": "Alfabete și coduri: Morse, braille, alfabete fonetice, semafor, pigpen, Baudot, ASCII/Base64, cifruri clasice. Referință, convertor, antrenor, fișe tipăribile. Local, offline, fără cont.",
   "egress": [],
   "permissions": [
@@ -13,8 +13,8 @@
     "WebGL"
   ],
   "storageKeys": [],
-  "sizeBytes": 886664,
-  "sha256": "ccd8ddb6581420f3646104e1bdf484376b7bad9cfb6a00066afd40c901e3d123",
+  "sizeBytes": 908544,
+  "sha256": "892efdabbb4025234c3d2b6680f2531d2ce31f50bf5f608e73786a6036c9550d",
   "csp": {
     "present": true,
     "directives": {
@@ -71,7 +71,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.1",
+    "version": "1.8.2",
     "modules": [
       "core",
       "store",
