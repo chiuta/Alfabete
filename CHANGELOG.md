@@ -1,5 +1,12 @@
 # Jurnal de modificări — Alfabete
 
+## 2.5.0 — 2026-11-29
+
+- Nou: „Fișă pentru profesori” pe pagina de start: exerciții tipăribile din cele 12 tipuri ale provocării zilei (alegi tipurile și numărul: 6/10/15/20), cu rânduri pentru nume, dată și punctaj, plus baremul pe o foaie separată. Același cod de set dă mereu aceleași exerciții (determinist).
+- Nou: Morse prin lanternă (butonul „Lanternă (camera)”): aprinde blițul prin `getUserMedia` + `torch`, doar la apăsare și cu acordul utilizatorului; nu se înregistrează nimic, camera se eliberează la final. Merge doar unde browserul permite controlul lanternei (de obicei Chrome pe Android); altfel mesaj clar. Verificat cu o cameră simulată în teste, NU pe un telefon real. Vibrațiile existau deja.
+- Textele noi în 8 limbi (șapte asistate de AI). Versiunea și data din cod aliniate cu `app.json`.
+- Teste noi: `tests/fisa-lanterna.test.mjs`; `tests/test.mjs` acceptă acum un număr variabil de scripturi inline (un hash pe script) și variabilele PW_ROOT/CHROMIUM_PATH.
+
 ## 2.4.3 — 2026-11-19
 
 - Fereastra de confirmare nu mai are la încărcare un `aria-labelledby` către un titlu inexistent; atributul se pune doar când fereastra primește conținut (constatat de bateria adversarială din 19 noiembrie 2026)

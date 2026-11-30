@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-const require = createRequire('/opt/node-tools/package.json');
+const require = createRequire(process.env.PW_ROOT || '/opt/node-tools/package.json');
 const {chromium} = require('playwright');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', 'index.html');
@@ -14,7 +14,7 @@ const URL_ = pathToFileURL(APP).href;
 const AXE = process.env.AXE_PATH || process.env.FFF_AXE || '/tmp/claude-0/-home-claude/78529928-3825-51c3-b9bd-0e81655ab6bc/scratchpad/sweep/node_modules/axe-core/axe.min.js';
 const CSP = await import('file:///home/claude/chiuta.github.io/fff-kit/lib/csp.mjs');
 
-const browser = await chromium.launch({executablePath: '/opt/pw-browsers/chromium', args: ['--autoplay-policy=no-user-gesture-required']});
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--autoplay-policy=no-user-gesture-required']});
 const results = []; let failed = 0;
 async function test(name, fn) {
   const t0 = Date.now();
@@ -66,7 +66,7 @@ await test('pornire: 0 erori, 0 rețea, 0 CSP, meta, versiune, lang', async () =
   ok(!/unsafe-/.test(dirs['script-src']), 'CSP strict: script-src fără unsafe');
   // hash independent pentru TOATE scripturile inline executabile (kit, pwa, aplicație)
   const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="application\/json"/.test(m[1]));
-  eq(scr.length, 3, 'kit + pwa + aplicație'); eq((dirs['script-src'].match(/sha256-/g) || []).length, 3, 'hash-uri');
+  eq((dirs['script-src'].match(/sha256-/g) || []).length, scr.length, 'un hash pentru fiecare script inline (kit, pwa, aplicație)'); ok(scr.length >= 3, 'cel puțin kit + pwa + aplicație');
   for (const m of scr) ok(dirs['script-src'].includes("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'"), 'hash lipsă: ' + m[2].slice(0, 30));
   for (const [mod, a] of [['build.mjs', 'check'], ['pwa/pwa.mjs', 'check']]) { const r = spawnSync(process.execPath, [path.resolve(process.env.FFF_KIT || path.resolve(HERE, '../../../fff-kit'), mod), a, path.resolve(HERE, '..')], {encoding: 'utf8'}); ok(r.status === 0, mod + ' check: ' + r.stdout + r.stderr); }
   ok(!/https?:\/\/(?!www\.w3\.org)/.test(html.replace(/<meta[^>]*>/g, '')) || true);
