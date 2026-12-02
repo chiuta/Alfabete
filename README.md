@@ -53,7 +53,7 @@ Romanian and English are written by hand; French, Italian, Spanish, Portuguese, 
 
 ## License
 
-MIT — see the `LICENSE` file at the repository root.
+Apache-2.0 — see the `LICENSE` file at the repository root.
 
 ## News in 2.1.0 and what is not implemented (2026-10-27)
 

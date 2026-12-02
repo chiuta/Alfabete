@@ -47,7 +47,7 @@ Il rumeno e l'inglese sono scritti a mano; il francese, l'italiano, lo spagnolo,
 
 ## Licenza
 
-MIT — vedi il file `LICENSE` nella radice del repository.
+Apache-2.0 — vedi il file `LICENSE` nella radice del repository.
 
 ## Cronologia
 

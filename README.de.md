@@ -47,7 +47,7 @@ Rumänisch und Englisch sind von Hand geschrieben; Französisch, Italienisch, Sp
 
 ## Lizenz
 
-MIT — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
+Apache-2.0 — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
 
 ## Verlauf
 

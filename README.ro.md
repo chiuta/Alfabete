@@ -53,7 +53,7 @@ Româna și engleza sunt scrise de mână; franceza, italiana, spaniola, portugh
 
 ## Licență
 
-MIT — vezi fișierul `LICENSE` din rădăcina depozitului.
+Apache-2.0 — vezi fișierul `LICENSE` din rădăcina depozitului.
 
 ## Noutăți 2.1.0 și ce nu este implementat (2026-10-27)
 

@@ -47,7 +47,7 @@ Le roumain et l'anglais sont rédigés à la main ; le français, l'italien, l'e
 
 ## Licence
 
-MIT — voir le fichier `LICENSE` à la racine du dépôt.
+Apache-2.0 — voir le fichier `LICENSE` à la racine du dépôt.
 
 ## Historique
 

@@ -47,7 +47,7 @@ A román és az angol szöveg kézzel készült; a francia, olasz, spanyol, port
 
 ## Licenc
 
-MIT — lásd a `LICENSE` fájlt a tároló gyökerében.
+Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében.
 
 ## Előzmények
 

@@ -47,7 +47,7 @@ El rumano y el inglés están escritos a mano; el francés, el italiano, el espa
 
 ## Licencia
 
-MIT — véase el archivo `LICENSE` en la raíz del repositorio.
+Apache-2.0 — véase el archivo `LICENSE` en la raíz del repositorio.
 
 ## Historial
 
