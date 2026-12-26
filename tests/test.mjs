@@ -65,8 +65,8 @@ await test('pornire: 0 erori, 0 rețea, 0 CSP, meta, versiune, lang', async () =
   eq([dirs['default-src'], dirs['connect-src'], dirs['manifest-src'], dirs['worker-src'], dirs['img-src']], ["'none'", "'none'", "'self'", "'self' blob:", "'self' data: blob:"], 'CSP');
   ok(!/unsafe-/.test(dirs['script-src']), 'CSP strict: script-src fără unsafe');
   // hash independent pentru TOATE scripturile inline executabile (kit, pwa, aplicație)
-  const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="application\/json"/.test(m[1]));
-  eq(scr.length, 3, 'kit + pwa + aplicație'); eq((dirs['script-src'].match(/sha256-/g) || []).length, 3, 'hash-uri');
+  const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="application\/(?:ld\+)?json"/.test(m[1]));
+  ok(scr.length >= 3, 'kit + pwa + aplicație: ' + scr.length); eq((dirs['script-src'].match(/sha256-/g) || []).length, scr.length, 'hash-uri = scripturi inline');
   for (const m of scr) ok(dirs['script-src'].includes("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'"), 'hash lipsă: ' + m[2].slice(0, 30));
   for (const [mod, a] of [['build.mjs', 'check'], ['pwa/pwa.mjs', 'check']]) { const r = spawnSync(process.execPath, [path.resolve(process.env.FFF_KIT || path.resolve(HERE, '../../../fff-kit'), mod), a, path.resolve(HERE, '..')], {encoding: 'utf8'}); ok(r.status === 0, mod + ' check: ' + r.stdout + r.stderr); }
   ok(!/https?:\/\/(?!www\.w3\.org)/.test(html.replace(/<meta[^>]*>/g, '')) || true);

@@ -1,5 +1,12 @@
 # Jurnal de modificări — Alfabete
 
+## 2.5.0 — 2026-12-26
+
+- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
+- fff-kit 1.8.3 (sursa din hub, reinjectată): modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere; modulul history — istoricul (instantaneele) salvat sub un slug cu majuscule (18–23 decembrie 2026) e copiat în baza curentă, fără suprascriere.
+- Teste: scriptul JSON-LD (`application/ld+json`) nu se execută, deci nu mai cere hash CSP în verificarea independentă.
+- Teste: numărul de scripturi inline nu mai este fixat la 3; se verifică egalitatea cu numărul de hash-uri CSP și fiecare hash în parte.
+
 ## 2.4.5 — 2026-12-13
 
 Audit adversarial din 13 decembrie 2026.
