@@ -1,11 +1,10 @@
 {
- "ok": 51,
+ "ok": 53,
  "total": 53,
  "results": [
   {
    "name": "pornire: 0 erori, 0 rețea, 0 CSP, meta, versiune, lang",
-   "ok": false,
-   "err": "kit + pwa + aplicație: 7 != 3"
+   "ok": true
   },
   {
    "name": "rutare prin hash și tipuri de panou",
@@ -141,8 +140,7 @@
   },
   {
    "name": "Date: export .fff.json, import, validare, ștergere totală",
-   "ok": false,
-   "err": "eq: [\"fff-bundle\",1,\"alfabete\",\"2.5.0\",\"2026-11-19\"] != [\"fff-bundle\",1,\"alfabete\",\"2.5.0\",\"2026-12-26\"]"
+   "ok": true
   },
   {
    "name": "Limbi (8): comutare, persistență, html[lang], chei complete, 0 erori",
